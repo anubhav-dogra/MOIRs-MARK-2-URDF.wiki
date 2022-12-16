@@ -12,7 +12,7 @@ Welcome to the MOIRs-MARK-2-URDF wiki!
 The generated files will be saved in `moir_mark2_urdf_ros/urdf/generated/`
 
 ### Using DH parameters
-- Write DH parameters in module_config.yaml
+Write DH parameters in module_config.yaml
 ```
 robot_name: mod<n>r_name  
 offset_length: < in meters>    
@@ -28,13 +28,35 @@ dh_config:
  * Use `/alpha` in radians, for 90: 1.56
  * Robot base is formed, just as a stand. Height of the stand is decided by the offset length.
  
- - Navigate to the directory: `moir_mark2_urdf_ros/scripts`
- - `python moir_modular_generator_DH.py`
- - Navigate to the main workspace.
+ Navigate to the directory: `moir_mark2_urdf_ros/scripts`
+ `python moir_modular_generator_DH.py`
+ Navigate to the main workspace.
 ```bash
 source devel/setup.bash
 cd /your_ws/src/moir_mark2_urdf_ros/urdf/generated
 roslaunch urdf_tutorial display.launch model:=mod<n>r_name.xacro
 ```
 taa daa...
+
+
 ### Using Modular Sequence
+This methods skips the usage of DH and allows the designer to assemble modules as desired in whatever twist angles. 
+To use this, first navigate to the directory: `moir_mark2_urdf_ros/scripts`
+  ```bash
+      python moir_modular_compostion_generator.py
+  ```
+  The following set of Instructions will be asked to the designed in the terminal. Put the appropriate values in instructed format given below.
+```   
+   - Enter the name of the robot: mod<n>r_<name>
+   - Enter the type configuration: 1 or 2 or 3 or 4
+   - Enter the initial offset length: (in meters)
+   - Enter the number of modules required: <n>
+   - Enter module configuration: refer below
+```
+
+ Once the file is generated, Navigate to the main workspace.
+```bash
+source devel/setup.bash
+cd /your_ws/src/moir_mark2_urdf_ros/urdf/generated
+roslaunch urdf_tutorial display.launch model:=mod<n>r_name.xacro
+```
