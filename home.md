@@ -53,6 +53,42 @@ To use this, first navigate to the directory: `moir_mark2_urdf_ros/scripts`
    - Enter the number of modules required: <n>
    - Enter module configuration: refer below
 ```
+for any arbitrary configuration, Best is to refer type of the configuration as 4
+the enter module configuration will take command as follows,
+
+   | Modular Variant and Unit | Twist_1 | Twist_2 | Link type |
+   | ------------------------ | ------- | ------- | --------- |
+
+ ### for example:
+1. E, as in Table 4 of this [article](https://www.sciencedirect.com/science/article/abs/pii/S0736584522000722)
+ ```   
+   - Enter the name of the robot: mod4r_E
+   - Enter the type configuration: 4
+   - Enter the initial offset length: 0
+   - Enter the number of modules required: 4
+   - Enter module configuration: h1 0 0 0 and then enter, add again until the table is complete. 
+```
+   | Modular Variant and Unit | Twist_1 | Twist_2 | Link type |
+   | ------------------------ | ------- | ------- | --------- |
+   | H1 | 0 | 0 | 0 |
+   | H2 | 0 | 0.785 | 0 |
+   | L2 | 0 | -0.523 | 0 |
+   | L2 | 0 | 0 | 0 |
+
+2. F, as in Table 4 of this [article](https://www.sciencedirect.com/science/article/abs/pii/S0736584522000722)
+ ```   
+   - Enter the name of the robot: mod4r_F
+   - Enter the type configuration: 4
+   - Enter the initial offset length: 0
+   - Enter the number of modules required: 4
+   - Enter module configuration: refer below
+```
+   | Modular Variant and Unit | Twist_1 | Twist_2 | Link type |
+   | ------------------------ | ------- | ------- | --------- |
+   | H1 | 0 | 0 | 0 |
+   | H4 | 0 | 0.523 | 1 |
+   | L4 | 0.785 | 0.785 | 0 |
+   | L2 | 0 | 0 | 0 |
 
  Once the file is generated, Navigate to the main workspace.
 ```bash
